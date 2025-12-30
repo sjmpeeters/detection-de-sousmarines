@@ -1,0 +1,78 @@
+\documentclass[french, 12pt, a4]{article}
+ \usepackage[T1]{fontenc}    % Encodage T1 (adapté au français)
+ \usepackage{lmodern}        % Caractères plus lisibles
+\usepackage{graphicx}
+% \usepackage{babel}          % Réglages linguistiques (avec french)
+\usepackage{verbatim}
+\usepackage{lineno}
+\setlength{\oddsidemargin}{0in}
+\setlength{\evensidemargin}{0in}
+\setlength{\textheight}{9in}
+\setlength{\textwidth}{6.5in}
+\setlength{\topmargin}{-0.05in}
+
+\def \binom{ \atopwithdelims ( )}
+
+%typeset as follows (can leave off the file's tex/dvi extensions here):
+%  latex $filename
+%  bibtex $filename
+%  latex $filename
+%  latex $filename
+%  dvipdf $filename  (alternatively MacTex has "dvipdft" executable here)
+%...share the $filename.pdf
+
+\parindent 0pt             %No indentation at the start of each paragraph
+\parskip 8pt               %5pt is the gap between paragraphs
+
+ \renewcommand*\familydefault{\sfdefault} 
+
+\begin{document}
+
+\title{Submarine detection using neutrinos}
+\author{%  Authors, affiliations, and email addresses go here, like this:
+Simon JM Peeters - Insitut FOTON and ENSSAT, University of Rennes, France\\
+{\ttfamily\normalsize peeters@enssat.fr}\\
+} % end author section
+%\date{\today}
+\linenumbers
+
+\maketitle
+
+\begin{abstract}
+
+Lorem ipsum dolor sit amet.
+
+\end{abstract}
+
+\section{Introduction}
+
+Lorem ipsum dolor sit amet.
+
+\section{Basics}
+
+\subsection{Inverse Beta Decay}
+
+The overall anti-neutrino cross section on liquid scintillator (assuming an organic scintillator) is dominated by 'Inverse Beta Decay' (IBD) reaction: 
+\begin{equation}
+\bar{\nu}_e + p \rightarrow n + e^+
+\label{eq:ibd}    
+\end{equation}
+The low energy threshold of $E = 1.806$~MeV makes it ideal of the observation of anti-neutrinos of a nuclear reactor. The observable energy of the positron ($E_p$) directly relates to the energy of the incoming neutrino $E_{\bar{\nu}} = E_{p} + 1.3$~MeV\footnote{Ignoring the small neutron recoil.}.  Generally, the overall cross section for IBD from anti-neutrinos is given by $\sigma_\mathrm{IBD} = 6 \times 10^{-44}$~cm\textsuperscript{2}~\cite{martini_neutrino-nucleus_2022}.
+
+The cross section and angular distribution is described in detail by Beacom and Vogel~\cite{vogel_angular_1999}. The cross section of this process is known to a precision of around 1\%~\cite{oralbaev_inverse_2016}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{Figures/IBDxsec.png}
+\label{fig:ibd}
+\caption{Inverse Beta Decay (IBD) cross section~\cite{jang_oscillation_2024}.}
+\end{figure}
+
+\section{Conclusion}
+
+Suspendisse potenti. Vivamus suscipit dapibus metus. 
+
+%bibtex makes life lovely...simple put the bibtex in mybib.bib
+\bibliography{nu}{}
+\bibliographystyle{plain}
+\end{document}
