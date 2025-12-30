@@ -37,11 +37,6 @@ namespace mystyle
     // since they need to be explicitly defined.
     // If you're looking for the color *indices*,
     // look in the `colors` namespace, further down
-    // The RGB values are taken from here:
-    // https://mikemol.github.io/technique/colorblind/2018/02/11/color-safe-palette.html.
-    //
-    // They're packed into a function to avoid the Static Initialization Order Fiasco
-    // (https://en.cppreference.com/w/cpp/language/siof)
     const TColor & GetOIColor(OIColors color)
     {
       switch (color)
