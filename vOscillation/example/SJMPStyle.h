@@ -31,6 +31,8 @@ namespace mystyle
       kBlue,
       kVermilion,
       kRedPurple,
+      kEnssatOr,
+      kEnssatVer,
     };
 
     // The actual TColor objects that correspond to the Okabe-Ito palette,
@@ -68,6 +70,14 @@ namespace mystyle
         case OIColors::kRedPurple:
           static const TColor __kOIRedPurple(TColor::GetFreeColorIndex(), 0.80, 0.60, 0.70);
           return __kOIRedPurple;
+
+        case OIColors::kEnssatOr:
+            static const TColor __kOIEnssatOr(TColor::GetFreeColorIndex(), 191. / 255., 158. / 255., 78. / 255);
+            return __kOIEnssatOr;
+
+        case OIColors::kEnssatVer:
+            static const TColor __kOIEnssatVer(TColor::GetFreeColorIndex(), 85. / 255., 106. / 255., 104. / 255);
+            return __kOIEnssatVer;
 
         default:
           throw std::out_of_range("Unknown OIColor");
@@ -109,6 +119,8 @@ namespace mystyle
     inline Color_t kOkabeItoYellow = _internal::GetOIColor(_internal::OIColors::kYellow).GetNumber();
     inline Color_t kOkabeItoVermilion = _internal::GetOIColor(_internal::OIColors::kVermilion).GetNumber();
     inline Color_t kOkabeItoRedPurple = _internal::GetOIColor(_internal::OIColors::kRedPurple).GetNumber();
+    inline Color_t kEnssatOr = _internal::GetOIColor(_internal::OIColors::kEnssatOr).GetNumber();
+    inline Color_t kEnssatVer = _internal::GetOIColor(_internal::OIColors::kEnssatVer).GetNumber();
     ///@}
 
     /// Off-white color, used to improve access for those with dyslexia
@@ -327,7 +339,7 @@ namespace mystyle
   // ----------------------------------------------------------------------------
   void OffWhiteBackground()
   {
-    gStyle->SetFillColor(colors::kOffWhite);
+    gStyle->SetFillColor(colors::kEnssatOr);
     gStyle->SetFrameFillColor(colors::kOffWhite);
     gStyle->SetCanvasColor(colors::kOffWhite);
     gStyle->SetTitleFillColor(colors::kOffWhite);
@@ -428,7 +440,7 @@ namespace mystyle
   /// Enable the my style.
   bool SetMyStyle()
   {
-
+	cout << "Applying SJMP style settings..." << endl;
     // Defaults to classic style, but that's OK, we can fix it
     TStyle* myStyle = new TStyle("myStyle", "SJMP Style");
 
